@@ -3,3 +3,6 @@
 datadog_api_key: "{{ datadog_api_key }}"
 datadog_config: "{{ datadog_config }}"
 datadog_checks: "{{ datadog_checks }}"
+
+# Commit of https://github.com/DataDog/ansible-datadog to install (release 5.6.0)
+datadog_role_version: "5173cb78674743432d430c81927c572c83e1566c"

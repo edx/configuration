@@ -14,8 +14,9 @@
 #   - datadog
 #
 
-- name: Install Datadog role from Ansible Galaxy
-  ansible.builtin.command: ansible-galaxy install datadog.datadog
+# Installed from GitHub, not Ansible Galaxy, so that a Galaxy outage does not fail deploys.
+- name: Install Datadog role from GitHub
+  ansible.builtin.command: "ansible-galaxy install git+https://github.com/DataDog/ansible-datadog.git,{{ datadog_role_version }},datadog.datadog"
   delegate_to: localhost
   become: false
 
