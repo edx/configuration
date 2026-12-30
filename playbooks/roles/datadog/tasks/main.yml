@@ -14,10 +14,16 @@
 #   - datadog
 #
 
-- name: Install Datadog role from Ansible Galaxy
-  ansible.builtin.command: ansible-galaxy install datadog.datadog
+# falls back to a pinned GitHub release when Ansible Galaxy is unavailable
+- name: Install Datadog role
   delegate_to: localhost
   become: false
+  block:
+    - name: Install Datadog role from Ansible Galaxy
+      ansible.builtin.command: ansible-galaxy install datadog.datadog
+  rescue:
+    - name: Install Datadog role from GitHub
+      ansible.builtin.command: "ansible-galaxy install git+https://github.com/DataDog/ansible-datadog.git,{{ datadog_role_github_version }},datadog.datadog"
 
 - name: Install datadog Agent
   include_role:
